@@ -23,6 +23,17 @@ The main documentation is provided in the `corezoid-documentation.pdf` file, whi
 - Best practices and use cases
 - Troubleshooting guides
 
+## Corezoid Git Sync (beta)
+
+Keep Corezoid projects in Git and deploy them from Git: reviewed merge
+requests, deployment on merge, one-click rollback. Works with GitLab, GitHub
+and Gitea / Forgejo.
+
+- [Overview and contents](git-sync/README.md)
+- [Connect a project](git-sync/03-connect-a-project.md)
+- [Everyday work](git-sync/05-everyday-work.md)
+- [Troubleshooting and FAQ](git-sync/11-troubleshooting-and-faq.md)
+
 ## Key Features
 
 ### Process Management
