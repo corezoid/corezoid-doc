@@ -8,7 +8,7 @@
 
 | Message or symptom | What to do |
 |---|---|
-| The menu has no **Git** item | Git Sync is not enabled on your Corezoid, or you do not have the right to modify the project. On Corezoid Cloud, contact support. On a self-hosted Corezoid, ask the administrator ([Administration](10-administration.md#enable-git-sync-in-the-corezoid-interface)). |
+| The menu has no **Git** item | Git Sync is not enabled on your Corezoid, or you do not have the right to modify the project. On Corezoid Cloud, contact support ([support@corezoid.com](mailto:support@corezoid.com)). On a self-hosted Corezoid, ask the administrator ([Administration](10-administration.md#enable-git-sync-in-the-corezoid-interface)). |
 | *Your Corezoid session is not accepted by Git Sync. Sign in again and reload the page.* | Your Corezoid session expired. Sign in again. |
 | *You need the right to modify this project to work with Git.* | Ask the project owner to give you the modify right. |
 | *Git Sync is not available right now.* | The Git Sync service does not answer. Try again in a few minutes. If it continues, contact support or the administrator. |

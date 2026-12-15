@@ -3,7 +3,7 @@
 [← Contents](README.md)
 
 This page is for administrators of a self-hosted (on-premises) Corezoid. On
-Corezoid Cloud, Corezoid runs Git Sync for you: contact Corezoid support to
+Corezoid Cloud, Corezoid runs Git Sync for you: contact Corezoid support ([support@corezoid.com](mailto:support@corezoid.com)) to
 enable it.
 
 ## Architecture

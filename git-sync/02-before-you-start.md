@@ -8,7 +8,7 @@ Prepare these items before you connect a project. It takes about 10 minutes.
 
 | # | Item | Details |
 |---|---|---|
-| 1 | **Git Sync is enabled** on your Corezoid | Open a project and open its menu. If the menu has the item **Git** with the label *beta*, Git Sync is enabled. If not: on Corezoid Cloud, contact Corezoid support; on a self-hosted Corezoid, ask your administrator ([Administration](10-administration.md)). |
+| 1 | **Git Sync is enabled** on your Corezoid | Open a project and open its menu. If the menu has the item **Git** with the label *beta*, Git Sync is enabled. If not: on Corezoid Cloud, contact Corezoid support ([support@corezoid.com](mailto:support@corezoid.com)); on a self-hosted Corezoid, ask your administrator ([Administration](10-administration.md)). |
 | 2 | The right to **modify** the project | Git Sync asks Corezoid who you are and what you may do. Without the modify right, the **Git** item is not shown. |
 | 3 | A project with at least **two stages** | Usually `develop` and `production`. You can add `test` and `pre` ([Environments](06-environments.md)). |
 | 4 | The production stage is **read-only** | In Corezoid, make the stage immutable (read-only). Git Sync applies branches only to read-only stages. |

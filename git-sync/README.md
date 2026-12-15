@@ -2,7 +2,7 @@
 
 > **Beta.** Git Sync is in beta. You can use it for real projects. Some
 > settings are not in the Corezoid interface yet; see
-> [Beta scope](#beta-scope). Send feedback and questions to Corezoid support.
+> [Beta scope](#beta-scope). Send feedback and questions to Corezoid support ([support@corezoid.com](mailto:support@corezoid.com)).
 
 Git Sync keeps your Corezoid projects in Git and deploys them from Git.
 
@@ -97,3 +97,8 @@ Not yet in the Corezoid interface:
   a project. To do this, contact support or your administrator.
 - **Bitbucket** and **Azure DevOps**: they work as *Other Git server* (no
   merge request integration). Full support is planned.
+
+## Support
+
+Questions, problems and feedback on the beta: [support@corezoid.com](mailto:support@corezoid.com).
+Include the workspace, the project id and, for a failed job, its number.
