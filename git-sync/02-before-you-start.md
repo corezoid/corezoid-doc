@@ -44,8 +44,10 @@ A stage managed from Git must change only from Git. If it is read-only in
 Corezoid, nobody can edit it by mistake in the editor. Git Sync unlocks the
 stage for the time of a deployment and locks it again.
 
-If somebody unlocks the stage and changes it, Git Sync shows the state
-**drift**. See [Everyday work](05-everyday-work.md#states).
+With two-way sync (the default), a change made in production in Corezoid,
+for example with **Merge** from develop, goes to the production branch as a
+commit. With two-way sync off, Git Sync shows the state **drift** instead.
+See [Everyday work](05-everyday-work.md#two-way-sync).
 
 ## Recommended Git settings
 
@@ -56,5 +58,9 @@ If somebody unlocks the stage and changes it, Git Sync shows the state
   branches* in the repository settings.
 - **Use a token for this repository only**, not a personal token with access
   to everything.
+- **Two-way sync needs push rights.** Git Sync commits changes made in
+  Corezoid directly to the stage's branch. If the token cannot push to a
+  protected branch, the sync of that stage fails with a clear message. Then
+  let the token push to the branch, or turn two-way sync off for the stage.
 
 Next: [Connect a project →](03-connect-a-project.md)

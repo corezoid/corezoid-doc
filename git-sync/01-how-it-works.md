@@ -85,8 +85,14 @@ Each stage keeps its own variable values in Corezoid. See
   kept.
 - **No retries of a bad commit.** Git Sync does not apply a rejected commit
   again. Fix it with a new commit or a revert.
-- **Drift detection.** If somebody changes a stage managed from Git by hand,
-  Git Sync shows the state **drift**. **Apply from Git** restores the stage.
+- **Two-way sync.** A change made in Corezoid, also with Corezoid's own
+  **Merge** between stages, goes to the stage's branch as a commit. A commit
+  in Git comes to the stage. If the same object changed in both places, Git
+  Sync stops and asks which version to keep. See
+  [Everyday work](05-everyday-work.md#two-way-sync).
+- **Drift detection.** If two-way sync is off and somebody changes a stage
+  managed from Git by hand, Git Sync shows the state **drift**. **Apply from
+  Git** restores the stage.
 - **Only the kept folders.** If you keep only some folders in Git, a
   deployment changes only those folders.
 
