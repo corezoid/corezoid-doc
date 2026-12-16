@@ -45,7 +45,6 @@
 | State **drift** | Two-way sync is off and somebody changed the stage by hand. Click **Apply from Git**, or make the change in develop and promote it. |
 | State **conflict** | The same object changed in Corezoid and in Git. Click **Keep Corezoid version** or **Keep Git version**. |
 | *cannot push the changes made in Corezoid to …* | The branch is protected against pushes by the token. Let the token push to the branch, or turn two-way sync off for the stage. |
-| *… has changes in Corezoid that are not deployed yet* | Commits from Git wait. Deploy or discard the changes in the stage. |
 | A Merge in Corezoid did not reach Git | Drafts are not exported: deploy first. On a stage in manual mode, Git Sync commits only changes reported by the Corezoid page; click **Sync**. |
 | A restore fails: the push is rejected | The branch is protected against direct pushes by the token. Revert the merge in your Git hosting instead. |
 
@@ -85,8 +84,8 @@ Yes. Give each project its own **Folder in the repository**.
 Between branches: changes made in Corezoid go to the develop branch, and a
 hotfix in Git goes to `main`. If they touch the same lines, the merge request
 shows a normal Git conflict. Resolve it in Git.
-Inside one stage (two-way sync): if the same object changed in Corezoid and
-in the stage's branch, the stage shows **conflict**. Keep one version.
+Inside production (two-way sync): if the same object changed in Corezoid and
+in `main`, the stage shows **conflict**. Keep one version.
 
 **Is a failed deployment dangerous?**
 No. Corezoid applies a deployment as a whole. If Corezoid rejects a change,

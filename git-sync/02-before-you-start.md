@@ -44,9 +44,10 @@ A stage managed from Git must change only from Git. If it is read-only in
 Corezoid, nobody can edit it by mistake in the editor. Git Sync unlocks the
 stage for the time of a deployment and locks it again.
 
-With two-way sync (the default), a change made in production in Corezoid,
-for example with **Merge** from develop, goes to the production branch as a
-commit. With two-way sync off, Git Sync shows the state **drift** instead.
+With two-way sync on (turn it on in the production stage's settings), a
+change made in production in Corezoid, for example with **Merge** from
+develop, goes to the production branch as a commit. With two-way sync off
+(the default), Git Sync shows the state **drift** instead.
 See [Everyday work](05-everyday-work.md#two-way-sync).
 
 ## Recommended Git settings

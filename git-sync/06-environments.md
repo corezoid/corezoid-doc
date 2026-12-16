@@ -77,24 +77,24 @@ production, when your process allows it.
 
 ## A hotfix in production
 
-> **Warning.** With two-way sync off, the develop branch always gets the
+> **Warning.** The develop branch always gets the
 > content of the develop stage. If you do not make the fix in the develop
 > stage, the next promotion removes the fix from production. Before you
 > merge the next promotion, read its plan comment: it must not remove or
 > undo the fix.
 
-A hotfix made with Corezoid's own **Merge** into production goes to `main` as
-a commit (two-way sync). Merge `main` back into `develop` in Git, so that the
-next promotion keeps it.
+A hotfix made with Corezoid's own **Merge** from develop into production goes
+to `main` as a commit (two-way sync on production). The develop stage already
+has the fix: click **Commit to Git** on develop, so that the next promotion
+keeps it.
 
 A hotfix in Git:
 
 1. In your Git hosting, create a branch from `main`, fix the files, and open
    a merge request into `main`.
 2. Merge it. Production deploys.
-3. Merge `main` into `develop` in Git. With two-way sync, the fix comes to
-   the develop stage. With two-way sync off, make the same fix in the
-   **develop stage in Corezoid** and click **Commit to Git**.
+3. Make the same fix in the **develop stage in Corezoid** and click
+   **Commit to Git**. Commits in Git do not come to the develop stage.
 4. To keep test and pre equal to production, merge `main` into `pre` and
    `test` (merge requests in your Git hosting), or let the fix arrive with the
    next promotion.

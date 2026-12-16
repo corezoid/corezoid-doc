@@ -92,14 +92,14 @@ from production upwards.
 | **Branch** | `main` |
 | **Direction** | *Managed from Git — apply the branch to this stage* |
 | **Automatic (on change, or on push / merge)** | Ticked (recommended): a merge deploys at once. |
-| **Two-way sync** | Ticked (default): a change made in production in Corezoid goes to `main`. |
+| **Two-way sync** | Tick it if your team uses **Merge** in Corezoid: a change made in production in Corezoid goes to `main`. Off by default. |
 | **Check every (minutes)** | Empty: the service default (5 minutes). |
 | **Folders kept in Git** | None ticked: the whole stage. Or tick the top-level folders to keep. |
 | **Promotes to** | *— none —* (production is the last environment). |
 
 3. Click **Save**.
 
-If two-way sync is off and the stage is not read-only, the card shows: *Make
+If the stage is not read-only, the card shows: *Make
 this stage read-only in Corezoid: Git can only be applied to read-only
 stages.* Make it read-only in Corezoid.
 
@@ -113,7 +113,6 @@ stages.* Make it read-only in Corezoid.
 | **Branch** | `develop` |
 | **Direction** | *Edited in Corezoid — commit changes to Git* |
 | **Automatic** | Optional: Git Sync commits each change by itself. Leave it off to commit when you decide. |
-| **Two-way sync** | Ticked (default): commits in the `develop` branch also come to the develop stage. |
 | **Export even if processes contain credentials written directly (not recommended)** | Leave it off. See [Variables and secrets](07-variables-and-secrets.md#credentials-typed-into-processes). |
 | **Folders kept in Git** | The same folders as on production. |
 | **Promotes to** | `production` (or `test`, if you have more environments). |

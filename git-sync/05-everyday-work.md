@@ -16,7 +16,7 @@ value** card and the **Activity** card.
 | Deploy | Merge the merge request. Automatic stages deploy by themselves. In manual mode, click **Apply from Git**. |
 | See what a deployment would change | Click **Plan** on the stage. Nothing is changed. |
 | Look for differences | Click **Check**. It reports changes not in Git, commits not applied, or drift. |
-| Bring Corezoid and Git together | Click **Sync** (two-way stages). See [Two-way sync](#two-way-sync). |
+| Bring production and Git together | Click **Sync** (production with two-way sync). See [Two-way sync](#two-way-sync). |
 | Keep one version after a conflict | Click **Keep Corezoid version** or **Keep Git version** on the stage. |
 | Roll back | Click **Restore…** next to an earlier deployment in the jobs table. Or revert the merge in Git. |
 | Set a secret for a stage | Use the **Variable value** card. |
@@ -41,7 +41,7 @@ Branch main · Last commit 2f78c1a9e0 · Synced 15.12.2026 10:20 · automatic ·
 |---|---|
 | `#201878` | The stage id in Corezoid. |
 | *read-only* | The stage is immutable in Corezoid. |
-| *edited in Corezoid → Git* / *managed from Git → Corezoid* | The direction. With two-way sync, the arrow is *⇄*. |
+| *edited in Corezoid → Git* / *managed from Git → Corezoid* | The direction. With two-way sync, the badge is *managed from Git ⇄ Corezoid*. |
 | State | *in sync*, *pending*, *conflict*, *drift* or *error*. See [States](#states). |
 | Branch, Last commit | The branch and the last commit that Git Sync committed or applied. |
 | Synced | When Git Sync last brought the stage and the branch together. |
@@ -53,7 +53,7 @@ Branch main · Last commit 2f78c1a9e0 · Synced 15.12.2026 10:20 · automatic ·
 
 | Button | Shown on | What it does |
 |---|---|---|
-| **Sync** | Two-way stages, after the first commit | Commits the changes made in Corezoid, then applies the commits made in Git. Replaces **Commit to Git** and **Apply from Git**. |
+| **Sync** | Stages managed from Git with two-way sync, after the first commit | Commits the changes made in Corezoid, then applies the commits made in Git. Replaces **Apply from Git**. |
 | **Keep Corezoid version** / **Keep Git version** | A stage in state *conflict* | Keeps one version of each object changed in both places. Asks for confirmation. |
 | **Commit to Git** | Edited in Corezoid | Commits the stage to its branch. |
 | **Plan** | Managed from Git | Shows what **Apply from Git** would change. Changes nothing. |
@@ -191,17 +191,17 @@ deployment waits. See [Deploy policy](08-deploy-policy.md).
 
 ## Two-way sync
 
-Two-way sync is on by default for each connected stage. Turn it off in the
-stage's **Settings** (**Two-way sync**).
+Two-way sync is for a stage managed from Git, such as production. It is off
+by default. Turn it on in the stage's **Settings** (**Two-way sync**). A
+stage edited in Corezoid, such as develop, has no such setting: its changes
+go to Git one way, as before.
 
-### Changes made in Corezoid go to Git
+### Changes made in production go to Git
 
-Each change made in Corezoid and deployed goes to the stage's branch as a
-commit:
+Each change made in production in Corezoid goes to the production branch as
+a commit:
 
-- an edit in the editor, after deploy;
-- Corezoid's own **Merge** of one stage into another, for example develop
-  into production;
+- Corezoid's own **Merge** of develop into production;
 - an import into the stage.
 
 The Corezoid page tells Git Sync about the change at once. The commit has you
@@ -212,24 +212,15 @@ not known)*.
 On a stage in manual mode, Git Sync commits a change that you made in the
 Corezoid page. It does not apply commits from Git by itself: click **Sync**.
 
-> **Note.** Drafts are not exported. Deploy a change first.
+> **Note.** The develop branch does not get the merged change by itself.
+> It already has it if you clicked **Commit to Git** on develop before the
+> Merge.
 
 ### Commits in Git come to the stage
 
 A commit in the stage's branch comes to the stage at the next check
-(automatic mode) or when you click **Sync**.
-
-An editable stage, such as develop, gets commits from Git only when the
-owner of the project or of the stage clicks **Sync**. Git Sync makes the
-stage read-only for the time of the update, because Corezoid updates only
-read-only stages. Then it makes the stage editable again with the owner's
-rights: Corezoid lets only the owner do this. Until the owner clicks
-**Sync**, the stage shows *pending*.
-
-If the stage has changes that are not deployed, Git Sync waits. The stage
-shows *pending*. Deploy or discard the changes.
-
-The deploy policy of a production stage still applies to commits from Git.
+(automatic mode) or when you click **Sync**, as without two-way sync. The
+deploy policy still applies to commits from Git.
 
 ### Conflicts
 
