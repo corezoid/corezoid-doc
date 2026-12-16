@@ -217,10 +217,14 @@ Corezoid page. It does not apply commits from Git by itself: click **Sync**.
 ### Commits in Git come to the stage
 
 A commit in the stage's branch comes to the stage at the next check
-(automatic mode) or when you click **Sync**. This works also for an editable
-stage, such as develop. Git Sync makes the stage read-only for the time of
-the update, because Corezoid updates only read-only stages. Then it makes the
-stage editable again.
+(automatic mode) or when you click **Sync**.
+
+An editable stage, such as develop, gets commits from Git only when the
+owner of the project or of the stage clicks **Sync**. Git Sync makes the
+stage read-only for the time of the update, because Corezoid updates only
+read-only stages. Then it makes the stage editable again with the owner's
+rights: Corezoid lets only the owner do this. Until the owner clicks
+**Sync**, the stage shows *pending*.
 
 If the stage has changes that are not deployed, Git Sync waits. The stage
 shows *pending*. Deploy or discard the changes.
