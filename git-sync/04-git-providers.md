@@ -50,6 +50,11 @@ Use a **project access token** (recommended) or a group access token.
    approvals. Set the same number in the deploy policy
    ([Deploy policy](08-deploy-policy.md)).
 
+> **Two-way sync and protected branches.** With two-way sync, Git Sync
+> commits changes made in Corezoid directly to the stage's branch. Give the
+> token's user the right to push to that branch (for example, add it under
+> **Allowed to push and merge**), or turn two-way sync off for the stage.
+>
 > **Restore and protected branches.** **Restore…** adds a commit directly to
 > the production branch. If the token cannot push to the branch, the
 > restore fails. Then roll back with a revert merge request instead

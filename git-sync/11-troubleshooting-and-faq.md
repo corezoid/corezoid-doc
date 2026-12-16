@@ -42,7 +42,10 @@
 | *CI of the commit failed* | Fix the CI, push a new commit. |
 | The deployment waits outside a deploy window | It deploys when the window opens. |
 | State **error**, message from Corezoid (for example *merge failed: …*) | Corezoid rejected the commit. Nothing was applied. Fix it with a new commit or a revert. Git Sync does not apply the same commit again. |
-| State **drift** | Somebody changed the stage by hand. Click **Apply from Git**, or make the change in develop and promote it. |
+| State **drift** | Two-way sync is off and somebody changed the stage by hand. Click **Apply from Git**, or make the change in develop and promote it. |
+| State **conflict** | The same object changed in Corezoid and in Git. Click **Keep Corezoid version** or **Keep Git version**. |
+| *cannot push the changes made in Corezoid to …* | The branch is protected against pushes by the token. Let the token push to the branch, or turn two-way sync off for the stage. |
+| A Merge in Corezoid did not reach Git | Drafts are not exported: deploy first. On a stage in manual mode, Git Sync commits only changes reported by the Corezoid page; click **Sync**. |
 | A restore fails: the push is rejected | The branch is protected against direct pushes by the token. Revert the merge in your Git hosting instead. |
 
 ### Merge requests and webhooks
@@ -78,9 +81,11 @@ touch the other folders.
 Yes. Give each project its own **Folder in the repository**.
 
 **What if two people change the same process?**
-Changes made in Corezoid go to the develop branch. A hotfix in Git goes to
-`main`. If they touch the same lines, the merge request shows a normal Git
-conflict. Resolve it in Git.
+Between branches: changes made in Corezoid go to the develop branch, and a
+hotfix in Git goes to `main`. If they touch the same lines, the merge request
+shows a normal Git conflict. Resolve it in Git.
+Inside production (two-way sync): if the same object changed in Corezoid and
+in `main`, the stage shows **conflict**. Keep one version.
 
 **Is a failed deployment dangerous?**
 No. Corezoid applies a deployment as a whole. If Corezoid rejects a change,

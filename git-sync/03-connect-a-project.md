@@ -92,15 +92,16 @@ from production upwards.
 | **Branch** | `main` |
 | **Direction** | *Managed from Git — apply the branch to this stage* |
 | **Automatic (on change, or on push / merge)** | Ticked (recommended): a merge deploys at once. |
+| **Two-way sync** | Tick it if your team uses **Merge** in Corezoid: a change made in production in Corezoid goes to `main`. Off by default. |
 | **Check every (minutes)** | Empty: the service default (5 minutes). |
 | **Folders kept in Git** | None ticked: the whole stage. Or tick the top-level folders to keep. |
 | **Promotes to** | *— none —* (production is the last environment). |
 
 3. Click **Save**.
 
-If the stage is not read-only, the card shows: *Make this stage read-only in
-Corezoid: Git can only be applied to read-only stages.* Make it read-only in
-Corezoid.
+If the stage is not read-only, the card shows: *Make
+this stage read-only in Corezoid: Git can only be applied to read-only
+stages.* Make it read-only in Corezoid.
 
 ### Develop
 
