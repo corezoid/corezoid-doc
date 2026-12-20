@@ -34,6 +34,15 @@ and Gitea / Forgejo.
 - [Everyday work](git-sync/05-everyday-work.md)
 - [Troubleshooting and FAQ](git-sync/11-troubleshooting-and-faq.md)
 
+## Rattle in Git Call (alpha)
+
+Write the code of a Git Call node in [Rattle](https://github.com/anthropics/rattle),
+an experimental Rust-like language with contracts and proofs. Alpha: for
+experiments, not for production processes.
+
+- [Quick start, API, limits and security](gitcall-rattle/README.md)
+- [Examples](https://github.com/corezoid/gitcall-examples/tree/master/rattle)
+
 ## Key Features
 
 ### Process Management
