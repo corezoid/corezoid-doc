@@ -39,7 +39,7 @@ contracts and proofs, published by Anthropic as a research preview. The
    }
    ```
 
-4. Build the code in the node. Wait for `Done` in the build log.
+4. Click **Build** (**Rebuild** if the node was built before). Wait for `Done` in the build log.
 5. Deploy the process and send a task, for example `{"a": 1}`.
 
 The task leaves the node with `{"a": 1, "lang": "rattle"}`.
@@ -102,8 +102,16 @@ pub fn handle(_data: Value) -> Result<Value, String> {
 }
 ```
 
-The task goes to the error output of the node. The error text is your
-message.
+The task goes to the error output of the node. Corezoid adds the error to the
+task data. Your message is at the end of the description:
+
+```json
+{
+  "__conveyor_git_call_return_type_tag__": "git_call_executing_error",
+  "__conveyor_git_call_return_type_error__": "software",
+  "__conveyor_git_call_return_description__": "usercode: response has error: code: 1, message: rattle execution error: my custom user error"
+}
+```
 
 ## Example: order total
 
