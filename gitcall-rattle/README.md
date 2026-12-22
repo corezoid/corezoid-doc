@@ -235,10 +235,9 @@ of Git Call:
 
 ## Your own installation
 
-Rattle needs GitCall 2.12.2 or later: Helm chart
-[`0.3.24`](https://github.com/corezoid/gitcall/releases/tag/0.3.24). Proof
-checking needs GitCall 2.12.3, which comes with the next chart release, `0.3.25`.
-GitCall 2.12.2 builds the same code but does not check the proofs. The
+Rattle with proof checking needs GitCall 2.12.3 or later: Helm chart
+[`0.3.25`](https://github.com/corezoid/gitcall/releases/tag/0.3.25). GitCall
+2.12.2 builds the same code but does not check the proofs. The
 **Rattle (Alpha)** item in the Git Call node needs the Corezoid web interface
 7.0.2 or later.
 
