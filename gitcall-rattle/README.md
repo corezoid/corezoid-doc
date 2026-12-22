@@ -17,6 +17,7 @@ contracts and proofs, published by Anthropic as a research preview. The
 - [The `gitcall::Value` type](#the-gitcallvalue-type)
 - [Errors](#errors)
 - [Example: order total](#example-order-total)
+- [Proofs](#proofs)
 - [Limits](#limits)
 - [Security](#security)
 - [Your own installation](#your-own-installation)
@@ -44,9 +45,7 @@ contracts and proofs, published by Anthropic as a research preview. The
 
 The task leaves the node with `{"a": 1, "lang": "rattle"}`.
 
-The build log has this line:
-`note: this build checks no proof, so no theorem covers it`. This is correct.
-See [Limits](#limits).
+The build log ends with `proofs: CHECKED`. See [Proofs](#proofs).
 
 You can also keep the code in a Git repository. Set the repository and the
 path in the node. The file name must be `usercode.rt`. Ready examples:
@@ -157,6 +156,58 @@ pub fn handle(mut data: Value) -> Result<Value, String> {
 }
 ```
 
+## Proofs
+
+Git Call checks the proofs of the whole program when it builds the node. If a
+statement has no proof, the build fails and the build log shows the statement.
+The last line of a successful build log is `proofs: CHECKED`.
+
+What you get with no extra work: Rattle proves that code in the Rust dialect is
+memory safe. The code may still return an error, stop or give a wrong answer.
+
+To prove more, write a contract. This function promises that a discount is
+never above 50 percent:
+
+```rust
+#![dialect(Rust)]
+
+use gitcall::Value;
+
+/// Keeps a discount between 0 and 50 percent, whatever the task says.
+pub fn safe_discount(percent: u64) -> u64
+    ensures { result ≤ 50 }
+{
+    if percent > 50 { 50 } else { percent }
+}
+
+pub fn handle(mut data: Value) -> Result<Value, String> {
+    let Some(asked) = data.get("discount").and_then(Value::as_i64) else {
+        return Err(String::from("discount must be an integer"));
+    };
+    let percent = if asked < 0 { 0 } else { asked as u64 };
+    data.set("discount", Value::from(safe_discount(percent) as i64));
+    Ok(data)
+}
+```
+
+`{"discount": 80}` gives `{"discount": 50}`. Now make a mistake: write
+`percent > 60` in place of `percent > 50`. The build fails, and the log names
+an input that breaks the promise: `args.percent` = `51`.
+
+- `requires { ... }` is what the caller must ensure. `ensures { ... }` is what
+  the function promises. The text in the braces is mathematics, not Rattle code.
+- Rattle tries to prove each contract automatically. If it can't, simplify the
+  contract, or write the proof by hand: keep the code in a Git repository and
+  add the folders `proofs/`, `specs/` and `lemmas/` beside `usercode.rt`. See the
+  [language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md).
+- A proof can't use axioms.
+- To build without proofs, add this line to `usercode.rt`:
+  `// gitcall: unproved`. The log then says `proofs: OFF`. Nothing checks the
+  contracts, and even safe code can corrupt its own memory.
+
+A checked proof covers what the contract says, and nothing more. Rattle is
+experimental and has known bugs, so do not use the result as a security guarantee.
+
 ## Limits
 
 - Only the Rattle standard library is available. There is no package manager
@@ -165,9 +216,7 @@ pub fn handle(mut data: Value) -> Result<Value, String> {
 - One task runs for 30 seconds at most.
 - Task data: 16 MiB at most. JSON nesting: 128 levels at most.
 - Architecture: amd64 only.
-- **Git Call builds the code without proofs.** You can write `requires` and
-  `ensures` contracts, but Git Call does not check them. The result is not a
-  verified program.
+- One build has 2 GiB of memory and 5 minutes. A usual build takes 1 to 2 minutes, because it checks the proofs.
 
 ## Security
 
@@ -187,7 +236,9 @@ of Git Call:
 ## Your own installation
 
 Rattle needs GitCall 2.12.2 or later: Helm chart
-[`0.3.24`](https://github.com/corezoid/gitcall/releases/tag/0.3.24). The
+[`0.3.24`](https://github.com/corezoid/gitcall/releases/tag/0.3.24). Proof
+checking needs GitCall 2.12.3, which comes with the next chart release, `0.3.25`.
+GitCall 2.12.2 builds the same code but does not check the proofs. The
 **Rattle (Alpha)** item in the Git Call node needs the Corezoid web interface
 7.0.2 or later.
 
@@ -196,7 +247,8 @@ Rattle needs GitCall 2.12.2 or later: Helm chart
 - GitCall pulls the build image
   `hub.corezoid.com/public/rattle-toolchain`. If the cluster pulls images
   from a mirror, copy the image to the mirror and set its full reference in
-  `global.gitcall.rattle_build_image`.
+  `global.gitcall.rattle_build_image`. The image takes 3.3 GB on the disk of the
+  amd64 Docker daemon.
 - An earlier GitCall answers `language rattle is not supported`.
 
 ## Links
