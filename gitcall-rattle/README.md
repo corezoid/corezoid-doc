@@ -18,6 +18,7 @@ contracts and proofs, published by Anthropic as a research preview. The
 - [Errors](#errors)
 - [Example: order total](#example-order-total)
 - [Proofs](#proofs)
+- [Several files: code and proofs](#several-files-code-and-proofs)
 - [Limits](#limits)
 - [Security](#security)
 - [Your own installation](#your-own-installation)
@@ -197,9 +198,8 @@ an input that breaks the promise: `args.percent` = `51`.
 - `requires { ... }` is what the caller must ensure. `ensures { ... }` is what
   the function promises. The text in the braces is mathematics, not Rattle code.
 - Rattle tries to prove each contract automatically. If it can't, simplify the
-  contract, or write the proof by hand: keep the code in a Git repository and
-  add the folders `proofs/`, `specs/` and `lemmas/` beside `usercode.rt`. See the
-  [language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md).
+  contract, or add a proof file: see
+  [Several files: code and proofs](#several-files-code-and-proofs).
 - A proof can't use axioms.
 - To build without proofs, add this line to `usercode.rt`:
   `// gitcall: unproved`. The log then says `proofs: OFF`. Nothing checks the
@@ -207,6 +207,40 @@ an input that breaks the promise: `args.percent` = `51`.
 
 A checked proof covers what the contract says, and nothing more. Rattle is
 experimental and has known bugs, so do not use the result as a security guarantee.
+
+## Several files: code and proofs
+
+A loop often needs an invariant: a fact that stays true on each turn. It goes in
+a separate file, in the proof language AnTT. You can write such files in the node.
+
+1. Open the code editor of the node. The tab `usercode.rt` is your code.
+2. Select **+** beside the tabs. Select a template, or write a file name.
+3. Edit the file in its tab. The node keeps all the files together.
+4. Build the node. The build log names each statement that has no proof.
+
+| File | What it is for |
+|---|---|
+| `specs/Lib.antt` | Definitions for contracts. In a contract, write `specs.name` |
+| `proofs/Invariants.antt` | Loop invariants |
+| `proofs/Lib.antt` | Proofs that Rattle can't find itself |
+| `lemmas/...` | Lemmas for your proofs |
+
+- The example
+  [`proved_count`](https://github.com/corezoid/gitcall-examples/tree/master/rattle/proved_count)
+  has three files. It proves that a loop counts exactly. Change `x > limit` to
+  `x >= limit`, and the build fails.
+- With your own `proofs/Lib.antt`, keep this line. Without it, Rattle does not
+  prove the other statements automatically:
+  `pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic`.
+- A Git repository works as before: put the same folders beside `usercode.rt`.
+  If you set a repository and also write a file in the node, the file of the node
+  replaces the file of the same name. An empty `usercode.rt` tab means the file
+  from the repository.
+- The limits are 32 files besides `usercode.rt`, and 1 MiB for all of them.
+- In the API and in an exported process, the files are in the field `code`. A line
+  `// gitcall:file specs/Lib.antt` starts each file.
+
+See also the [language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md).
 
 ## Limits
 
@@ -248,6 +282,8 @@ Rattle with proof checking needs GitCall 2.12.3 or later: Helm chart
   from a mirror, copy the image to the mirror and set its full reference in
   `global.gitcall.rattle_build_image`. The image takes 3.3 GB on the disk of the
   amd64 Docker daemon.
+- Several files in the node need GitCall 2.12.4 or later. An earlier version has
+  no tabs for them and refuses such code in the build.
 - An earlier GitCall answers `language rattle is not supported`.
 
 ## Links
