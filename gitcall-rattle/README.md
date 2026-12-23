@@ -19,6 +19,7 @@ contracts and proofs, published by Anthropic as a research preview. The
 - [Example: order total](#example-order-total)
 - [Proofs](#proofs)
 - [Several files: code and proofs](#several-files-code-and-proofs)
+- [When a goal is not proved](#when-a-goal-is-not-proved)
 - [Limits](#limits)
 - [Security](#security)
 - [Your own installation](#your-own-installation)
@@ -242,6 +243,45 @@ a separate file, in the proof language AnTT. You can write such files in the nod
 
 See also the [language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md).
 
+## When a goal is not proved
+
+If a build fails, the node shows a card below the build log for each goal that
+Rattle can't prove. The card names the function and the line, and gives one main action:
+
+| What Rattle found | Main action |
+|---|---|
+| Values that break the contract, for example `percent = 51` | **Go to line**. Correct the code or the contract |
+| A loop without an invariant | **Add an invariant**. Write what stays true on each turn |
+| A definition that Rattle can't see inside | **Add abbrev** |
+| `proofs/Lib.antt` without the automatic tactic | **Turn on the automatic tactic** |
+| No values that break it, and no proof | **Add a proof** |
+
+The button writes a template to the correct file and opens it beside your code.
+A template is only a start: write your invariant or your proof in it, then build again.
+
+For example, Rattle can't prove this contract itself:
+
+```rust
+pub fn cube(x: u8, y: u8) -> bool
+    requires { x ≤ y }
+    ensures { x * x * x ≤ y * y * y }
+{
+    true
+}
+```
+
+Select **Add a proof**. In `proofs/Lib.antt`, add the lemma below the other `from`
+lines, and name it in place of `grind_qf`:
+
+```
+from native.Nat use mul-le-mul
+
+pub cube-returns {𝓁} : cube-returns-goal {𝓁}
+cube-returns known = grind mul-le-mul
+```
+
+The next build ends with `proofs: CHECKED`.
+
 ## Limits
 
 - Only the Rattle standard library is available. There is no package manager
@@ -284,6 +324,8 @@ Rattle with proof checking needs GitCall 2.12.3 or later: Helm chart
   amd64 Docker daemon.
 - Several files in the node need GitCall 2.12.4 or later. An earlier version has
   no tabs for them and refuses such code in the build.
+- The cards for goals that are not proved need the Corezoid web interface 7.0.2.3
+  or later.
 - An earlier GitCall answers `language rattle is not supported`.
 
 ## Links
