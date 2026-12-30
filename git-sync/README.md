@@ -1,8 +1,9 @@
 # Corezoid Git Sync (beta)
 
-> **Beta.** Git Sync is in beta. You can use it for real projects. Some
-> settings are not in the Corezoid interface yet; see
-> [Beta scope](#beta-scope). Send feedback and questions to Corezoid support ([support@corezoid.com](mailto:support@corezoid.com)).
+> **Beta: Corezoid → Git only.** In the beta Git keeps the history of your
+> stages and never changes them. Production gets changes through
+> Corezoid's own **Merge** from a Git branch or tag. Deploy from Git is not
+> in the beta. See [Beta scope](#beta-scope). Send feedback and questions to Corezoid support ([support@corezoid.com](mailto:support@corezoid.com)).
 
 Git Sync keeps your Corezoid projects in Git and deploys them from Git.
 
@@ -75,24 +76,35 @@ Production stays **read-only** in Corezoid. Only Git changes it.
 
 ## Beta scope
 
-Available in the Corezoid interface:
+In the beta Git Sync works in one direction: Corezoid → Git.
+
+Available:
 
 - connect a project to a repository, create a Git connection;
-- connect stages to branches: direction, automatic mode, check interval,
-  folders, the next environment (**Promotes to**);
-- **Commit to Git**, **Plan**, **Apply from Git**, **Check**, **Start branch
-  from stage**, **Restore…**, **Promote to …**, **Open pull request**;
-- jobs with details: changes, warnings, found credentials, backup, log;
-- **Variable value** for each stage;
-- **Activity**: who did what and when.
+- connect stages to branches: automatic mode, check interval, folders;
+- **Commit to Git**, **Check**, **Start branch from stage**;
+- **Merge from Git**: in Corezoid's own **Compare** and **Merge**, choose a
+  branch or a tag as the source. Review the difference and merge as usual.
+  A variable the stage does not have is created with an empty value. Set
+  its value in the stage;
+- **version tags**: when you save a version of a stage, its commit gets a
+  tag `v1.0.0` (or `<folder>/v1.0.0`) with the version's changelog.
+  Deleting the version for good deletes the tag;
+- projects kept in Git are marked in Corezoid;
+- jobs with details: changes, warnings, found credentials, log;
+- **Activity** of a project and of each stage: who did what and when.
 
-Not yet in the Corezoid interface:
+Not in the beta (described in this guide for the next releases):
 
-- **Deploy policy editor.** The stage settings show the current policy. To
-  set or change a policy, contact Corezoid support (Corezoid Cloud) or your
-  administrator (self-hosted). See [Deploy policy](08-deploy-policy.md).
-- **Environments overview.** Each stage shows **Promote to …**, but there is
-  no single view of the whole chain yet.
+- stages managed from Git: **Plan**, **Apply from Git**, **Restore…**,
+  drift, deploy on merge, plan comments on merge requests;
+- two-way sync and conflicts;
+- **Promote to …**, environment chains, [Deploy policy](08-deploy-policy.md).
+
+A stage saved earlier as "managed from Git" works as "edited in Corezoid".
+
+Also not yet in the Corezoid interface:
+
 - **Edit or delete a Git connection**, and **disconnect the repository** from
   a project. To do this, contact support or your administrator.
 - **Bitbucket** and **Azure DevOps**: they work as *Other Git server* (no
