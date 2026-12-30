@@ -16,6 +16,8 @@ value** card and the **Activity** card.
 | Deploy | Merge the merge request. Automatic stages deploy by themselves. In manual mode, click **Apply from Git**. |
 | See what a deployment would change | Click **Plan** on the stage. Nothing is changed. |
 | Look for differences | Click **Check**. It reports changes not in Git, commits not applied, or drift. |
+| Bring production and Git together | Click **Sync** (production with two-way sync). See [Two-way sync](#two-way-sync). |
+| Keep one version after a conflict | Click **Keep Corezoid version** or **Keep Git version** on the stage. |
 | Roll back | Click **Restore…** next to an earlier deployment in the jobs table. Or revert the merge in Git. |
 | Set a secret for a stage | Use the **Variable value** card. |
 | See who did what | Click **Show** in the **Activity** card. |
@@ -39,8 +41,8 @@ Branch main · Last commit 2f78c1a9e0 · Synced 15.12.2026 10:20 · automatic ·
 |---|---|
 | `#201878` | The stage id in Corezoid. |
 | *read-only* | The stage is immutable in Corezoid. |
-| *edited in Corezoid → Git* / *managed from Git → Corezoid* | The direction. |
-| State | *in sync*, *pending*, *drift* or *error*. See [States](#states). |
+| *edited in Corezoid → Git* / *managed from Git → Corezoid* | The direction. With two-way sync, the badge is *managed from Git ⇄ Corezoid*. |
+| State | *in sync*, *pending*, *conflict*, *drift* or *error*. See [States](#states). |
 | Branch, Last commit | The branch and the last commit that Git Sync committed or applied. |
 | Synced | When Git Sync last brought the stage and the branch together. |
 | *automatic* / *manual* | The mode. *automatic, every 10 min* shows a custom check interval. |
@@ -51,6 +53,8 @@ Branch main · Last commit 2f78c1a9e0 · Synced 15.12.2026 10:20 · automatic ·
 
 | Button | Shown on | What it does |
 |---|---|---|
+| **Sync** | Stages managed from Git with two-way sync, after the first commit | Commits the changes made in Corezoid, then applies the commits made in Git. Replaces **Apply from Git**. |
+| **Keep Corezoid version** / **Keep Git version** | A stage in state *conflict* | Keeps one version of each object changed in both places. Asks for confirmation. |
 | **Commit to Git** | Edited in Corezoid | Commits the stage to its branch. |
 | **Plan** | Managed from Git | Shows what **Apply from Git** would change. Changes nothing. |
 | **Apply from Git** | Managed from Git | Makes the stage match its branch. Asks for confirmation. |
@@ -66,7 +70,7 @@ Each action is a **job**. The table shows the last jobs of the stage:
 
 | Column | Meaning |
 |---|---|
-| Job | The kind and the number: `export` (commit), `plan`, `apply`, `check`, `restore`. |
+| Job | The kind and the number: `export` (commit), `plan`, `apply`, `check`, `restore`, `sync`. |
 | Status | `queued`, `running`, `succeeded`, `failed`. |
 | By | The person who started the job, or *automatic*. |
 | Started | Date and time. |
@@ -185,6 +189,58 @@ deployment waits. See [Deploy policy](08-deploy-policy.md).
 
   In automatic mode, **Check** also commits or applies.
 
+## Two-way sync
+
+Two-way sync is for a stage managed from Git, such as production. It is off
+by default. Turn it on in the stage's **Settings** (**Two-way sync**). A
+stage edited in Corezoid, such as develop, has no such setting: its changes
+go to Git one way, as before.
+
+### Changes made in production go to Git
+
+Each change made in production in Corezoid goes to the production branch as
+a commit:
+
+- Corezoid's own **Merge** of develop into production;
+- an import into the stage.
+
+The Corezoid page tells Git Sync about the change at once. The commit has you
+as its author, and its title ends with *made in Corezoid*. If Git Sync finds
+the change only at a periodic check, the commit says *periodic check (author
+not known)*.
+
+On a stage in manual mode, Git Sync commits a change that you made in the
+Corezoid page. It does not apply commits from Git by itself: click **Sync**.
+
+> **Note.** The develop branch does not get the merged change by itself.
+> It already has it if you clicked **Commit to Git** on develop before the
+> Merge.
+
+### Commits in Git come to the stage
+
+A commit in the stage's branch comes to the stage at the next check
+(automatic mode) or when you click **Sync**, as without two-way sync. The
+deploy policy still applies to commits from Git.
+
+### Conflicts
+
+Git Sync compares each object (process, folder, alias, variable) with its
+version at the last sync. If an object changed only in one place, Git Sync
+takes that change. If a process changed in both places but in different
+nodes, Git Sync takes both changes.
+
+If the same object changed in both places in a different way, the stage gets
+the state **conflict**. The detail line lists the objects, for example:
+*process /payments/fee: changed in Corezoid, removed in Git*. Nothing is
+changed until you choose:
+
+1. Click **Keep Corezoid version** or **Keep Git version**.
+2. Confirm.
+
+Git Sync keeps that version of each object in conflict, and takes all other
+changes from both places. On a stage managed from Git, only users who may
+unlock the stage in Corezoid can choose.
+
 ## Roll back a deployment
 
 ### With Restore (recommended)
@@ -232,7 +288,8 @@ only if Git Sync is not available. After that, the stage shows *drift*.
 |---|---|---|
 | **in sync** | The stage and its branch match. | Nothing. |
 | **pending** | Something waits. The detail line says what: changes not committed, commits not applied, a new variable needs a value, or a commit waits for the deploy policy. | Follow the detail line. |
-| **drift** | Somebody changed a stage managed from Git in Corezoid after the last deployment. | Click **Apply from Git** to restore the stage from Git. Or make the same change in develop and promote it. |
+| **conflict** | Two-way sync: an object changed both in Corezoid and in Git. | Click **Keep Corezoid version** or **Keep Git version**. See [Conflicts](#conflicts). |
+| **drift** | Two-way sync is off, and somebody changed a stage managed from Git in Corezoid after the last deployment. | Click **Apply from Git** to restore the stage from Git. Or make the same change in develop and promote it. |
 | **error** | The last job failed. The detail line and the job say why. | Fix the cause. A commit that Corezoid rejected is not applied again: fix it with a new commit or a revert. |
 
 ## Activity
@@ -243,8 +300,8 @@ jobs started, variable values set (without the values), restores.
 
 ## Stage settings and disconnect
 
-Click **Settings** on a stage to change its branch, direction, automatic
-mode, check interval, folders or next environment. Click **Save**.
+Click **Settings** on a stage to change its branch, direction, two-way sync,
+automatic mode, check interval, folders or next environment. Click **Save**.
 
 To stop keeping a stage in Git, click **Settings → Disconnect**. Nothing is
 deleted in Corezoid or in Git.
